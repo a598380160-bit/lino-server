@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070f">
+<title>NEW LINO INFINITY - عشرة على عشرة... والكل في واحد</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#07070f;color:#fff;margin:0;line-height:1.6}
+header{background:linear-gradient(135deg,#6a5cff 0%,#00d4ff 100%);padding:60px 20px 40px;text-align:center}
+header h1{font-size:46px;margin:0;letter-spacing:1px}
+header .tag{font-size:24px;font-weight:bold;margin:10px 0}
+header p{opacity:.95;max-width:700px;margin:10px auto}
+.badge{display:inline-block;background:rgba(0,0,0,.3);padding:6px 14px;border-radius:20px;font-size:13px;margin:4px}
+nav{position:sticky;top:0;background:#0f0f1e;padding:12px;text-align:center;z-index:100;border-bottom:1px solid #222;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+nav a{color:#fff;text-decoration:none;margin:0 7px;font-size:14px}
+nav a:hover{color:#a78bfa}
+section{max-width:1000px;margin:auto;padding:35px 20px}
+h2{text-align:center;font-size:28px;margin-bottom:8px}
+.sub{text-align:center;color:#aaa;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#151528;border:1px solid #2a2a45;padding:20px;border-radius:16px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#6a5cff}
+.card b{font-size:17px;color:#c4b5fd}
+.card p{font-size:14px;color:#ccc;margin:8px 0}
+.status{font-size:11px;padding:4px 10px;border-radius:20px;display:inline-block}
+.ready{background:#065f46;color:#a7f3d0}
+.dev{background:#92400e;color:#fde68a}
+.future{background:#333;color:#ccc}
+.owner-box{background:linear-gradient(135deg,#2a1a00,#3a2a00);border:2px solid #facc15;padding:22px;border-radius:16px;text-align:center}
+.leader-box{background:linear-gradient(135deg,#2e1a5e,#1a3a5e);border:1px solid #6a5cff;padding:20px;border-radius:16px;text-align:center;margin:16px 0}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:15px}
+.member{background:#1c1c2e;border:1px solid #333;padding:14px;border-radius:12px;text-align:center}
+.member b{color:#fff}
+.member span{font-size:12px;color:#a78bfa;display:block}
+.member small{font-size:11px;color:#aaa}
+.principles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.principles span{background:#222;padding:10px 14px;border-radius:20px;font-size:13px;border:1px solid #333}
+.formula{text-align:center;background:#1a1a2e;padding:20px;border-radius:14px;margin-top:20px;font-size:18px;font-weight:bold;color:#a78bfa}
+.notice{max-width:900px;margin:20px auto;background:#211b12;border:1px solid #8a6428;color:#f6dfae;padding:14px 18px;border-radius:12px;font-size:13px}
+footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px solid #222}
+/* LINO CHAT */
+#lino-btn{position:fixed;bottom:20px;left:20px;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#6a5cff,#00d4ff);border:none;font-size:30px;cursor:pointer;z-index:9999;box-shadow:0 8px 25px rgba(106,92,255,.6)}
+#lino-btn:focus-visible,#lino-send:focus-visible,.quick button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#lino-chat{position:fixed;bottom:92px;left:20px;width:360px;max-width:calc(100vw - 32px);height:min(520px,calc(100vh - 125px));background:#111126;border:1px solid #444;border-radius:18px;display:none;flex-direction:column;overflow:hidden;z-index:9999;direction:rtl;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#lino-head{background:linear-gradient(135deg,#6a5cff,#00d4ff);padding:14px;color:#fff}
+#lino-head b{font-size:16px}
+#lino-head span{font-size:12px;opacity:.95}
+#lino-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#0a0a12}
+.msg{padding:10px 12px;border-radius:14px;max-width:88%;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.msg.lino{background:#1c1c2e;color:#fff;align-self:flex-start;border:1px solid #333}
+.msg.user{background:#6a5cff;color:#fff;align-self:flex-end;white-space:pre-wrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#111126}
+.quick button{background:#222;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+#lino-input-area{display:flex;padding:10px;gap:8px;background:#1c1c2e}
+#lino-input{min-width:0;flex:1;padding:11px;border-radius:10px;border:1px solid #333;background:#0a0a12;color:#fff;outline:none}
+#lino-send{background:#6a5cff;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
+#lino-input:focus{border-color:#8b7dff}
+@media(max-width:600px){header{padding:42px 16px 30px}header h1{font-size:32px}header .tag{font-size:20px}section{padding:28px 16px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NEW LINO INFINITY</h1>
+<div class="tag">عشرة على عشرة... والكل في واحد.</div>
+<p>منصة واحدة، عوالم متعددة، وهدف واحد: خدمة الإنسان.</p>
+<p>نعمل على بناء منظومة رقمية متكاملة تجمع عشر خدمات وعوالم مختلفة ضمن تجربة واحدة.</p>
+<div><span class="badge">من غزة إلى العالم 🌍</span><span class="badge">تكنولوجيا تجمعنا</span><span class="badge">إنسانية توجهنا</span></div>
+</header>
+
+<nav aria-label="التنقل الرئيسي">
+<a href="#services">الخدمات العشر</a>
+<a href="#team">القيادة والطاقم</a>
+<a href="#principles">مبادئنا</a>
+<a href="#vision">رؤيتنا</a>
+</nav>
+
+<section id="services">
+<h2>خدماتنا العشر</h2>
+<p class="sub">عشر وحدات متخصصة، لكل وحدة مهمتها واستقلالها، وتعمل ضمن منظومة مترابطة.</p>
+<div class="grid">
+<div class="card"><b>1. LINO AI</b><p>الذكاء الاصطناعي - مساعد ذكي للفهم والتفكير والتعلم والعمل.</p><span class="status dev">واجهة محادثة تجريبية v1.0</span><br><small style="color:#aaa">بقيادة LINO وبمشاركة الطاقم وفق مراحل الربط</small></div>
+<div class="card"><b>2. LINO SIM</b><p>الاتصالات - الشرائح والأرقام وخدمات الاتصال.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">RAKAN + LEO</small></div>
+<div class="card"><b>3. LINO PAY</b><p>المدفوعات - المحافظ والتحويلات وإدارة الأموال.</p><span class="status dev">محاكاة محلية تجريبية v1.0</span><br><small style="color:#aaa">MAHMOUD + RAKAN</small></div>
+<div class="card"><b>4. LINO CAP</b><p>البطاقات - البطاقات والاعتمادات ووسائل الدفع والشراء.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">MAHMOUD + YOUSSEF</small></div>
+<div class="card"><b>5. LINO APP</b><p>التواصل - المراسلات والمجتمعات والتواصل الاجتماعي.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">AYA + MIRA</small></div>
+<div class="card"><b>6. LINO LEARN</b><p>التعليم - مدرسة رقمية وتعلم شخصي وتعليم عالمي.</p><span class="status dev">قيد التطوير</span><br><small style="color:#aaa">YASER + YAMEN</small></div>
+<div class="card"><b>7. LINO TALK</b><p>الإعلام - الفيديو والمكالمات والبث والمحتوى.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">AYA + MIRA</small></div>
+<div class="card"><b>8. LINO SWITCH</b><p>التنقل - الخرائط والملاحة والنقل والتوصيل.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">LEO + RAKAN</small></div>
+<div class="card"><b>9. LINO TOUCH</b><p>التحكم - التفاعل مع الأجهزة وإمكانية الوصول.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">RAKAN + LEO</small></div>
+<div class="card"><b>10. LINO PRIME</b><p>الامتيازات - العضويات والباقات والخدمات المتقدمة.</p><span class="status dev">واجهة أولية تجريبية v2.1</span><br><small style="color:#aaa">MAHMOUD + YOUSSEF</small></div>
+</div>
+<div class="notice">تنبيه الشفافية: هذه الصفحة نموذج محلي تجريبي. وجود واجهة أو محاكاة لا يعني أن الخدمة متصلة بمزود خارجي أو جاهزة للاستخدام التجاري. لا تُعلن أي خدمة كمتاحة فعلياً إلا بعد الربط والتشغيل والاختبار.</div>
+</section>
+
+<section id="team">
+<h2>القيادة والطاقم التنفيذي</h2>
+<p class="sub">NEW LINO – AI MANAGEMENT &amp; EXECUTIVE TEAM v1.0</p>
+<div class="owner-box"><b style="font-size:19px">IBRAHIM - FOUNDER &amp; OWNER</b><br><span style="color:#fde68a">المؤسس وصاحب الرؤية والقرار النهائي</span></div>
+<div class="leader-box"><b style="font-size:18px">LINO - EXECUTIVE DIRECTOR</b><br><span style="color:#c4b5fd">المديرة التنفيذية - القيادة والتنسيق والمراجعة</span><br><small style="color:#ddd">تستقبل المهام، وتقترح توزيعها، وتراجع النتائج، وترفع التقارير لإبراهيم.</small></div>
+<div class="team-grid">
+<div class="member"><b>YASER</b><span>ياسر</span><small>التعليم والطفولة والبيئة الآمنة</small></div>
+<div class="member"><b>YAMEN</b><span>يامن</span><small>الدراسة والعمل والإنتاجية</small></div>
+<div class="member"><b>YOUSSEF</b><span>يوسف</span><small>البحث والتحليل والمعرفة</small></div>
+<div class="member"><b>AYA</b><span>آية</span><small>التواصل وخدمة المستخدمين</small></div>
+<div class="member"><b>MAHMOUD</b><span>محمود</span><small>الإدارة والتشغيل والمتابعة</small></div>
+<div class="member"><b>PALESTINE</b><span>فلسطين</span><small>الشؤون الإنسانية والمجتمعية</small></div>
+<div class="member"><b>MIRA</b><span>ميرا</span><small>الإبداع والتصميم وتجربة المستخدم</small></div>
+<div class="member"><b>RAKAN</b><span>راكان</span><small>التقنية والأمن ومراقبة الأنظمة</small></div>
+<div class="member"><b>LEO</b><span>ليو</span><small>التطوير والابتكار والتكامل</small></div>
+</div>
+<p style="text-align:center;margin-top:18px;font-weight:bold">ONE FOUNDER – ONE LEADER – NINE SPECIALIZED AI ASSISTANTS – TEN INTEGRATED SERVICES</p>
+<p style="text-align:center;color:#a78bfa">ONE TEAM – ONE VISION – NEW LINO INFINITY</p>
+</section>
+
+<section id="principles">
+<h2>ما الذي يميزنا؟</h2>
+<div class="principles">
+<span>1. هوية واحدة - حساب واحد</span><span>2. ذكاء واحد متكامل</span><span>3. الخدمات تعمل معاً</span><span>4. الإنسان يحتفظ بالقرار</span><span>5. الأمان والخصوصية</span><span>6. التكنولوجيا للجميع</span><span>7. المسؤولية الإنسانية</span>
+</div>
+<div class="formula">ذكاء + تكامل + أمان + سهولة + إنسانية = LINO</div>
+</section>
+
+<section id="vision">
+<h2>رؤيتنا</h2>
+<p style="text-align:center">أن نجعل التكنولوجيا وسيلة للتعلم والعمل والتواصل والابتكار وتحسين حياة الناس.<br>لا نريد مجرد جمع الخدمات، بل جعلها أكثر فائدة للإنسان عندما تعمل معاً.</p>
+<p style="text-align:center;color:#a78bfa;font-weight:bold">NEW LINO INFINITY - من غزة إلى العالم.</p>
+</section>
+
+<footer>
+NEW LINO INFINITY © 2026 - LINO CORE | LINO ONE | NEW LINO OWNER<br>
+اضغط على زر 💜 أسفل الشاشة لتجربة نموذج محادثة لينو.
+</footer>
+
+<!-- LINO AI CHAT v1.0 - المرحلة الأولى: أسئلة شائعة محلية -->
+<button id="lino-btn" type="button" aria-label="افتح محادثة لينو" aria-controls="lino-chat" aria-expanded="false" onclick="toggleLino()">💜</button>
+<div id="lino-chat" role="dialog" aria-label="محادثة لينو" aria-hidden="true">
+  <div id="lino-head"><b>LINO - لينو 💜</b><br><span>نموذج محادثة تجريبي | FAQ v1.0</span></div>
+  <div id="lino-msgs" aria-live="polite"></div>
+  <div class="quick">
+    <button type="button" onclick="askLino('ما هي NEW LINO؟')">ما هي NEW LINO؟</button>
+    <button type="button" onclick="askLino('ما الخدمات؟')">الخدمات العشر</button>
+    <button type="button" onclick="askLino('كيف أتعلم؟')">التعلم</button>
+    <button type="button" onclick="askLino('من هو الطاقم؟')">الطاقم</button>
+  </div>
+  <div id="lino-input-area">
+    <input id="lino-input" type="text" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك..." aria-label="اكتب سؤالك">
+    <button id="lino-send" type="button" onclick="sendLino()">إرسال</button>
+  </div>
+</div>
+
+<script>
+let linoOpened = false;
+
+function toggleLino(){
+  const chat = document.getElementById('lino-chat');
+  const button = document.getElementById('lino-btn');
+  const opening = chat.style.display !== 'flex';
+  chat.style.display = opening ? 'flex' : 'none';
+  chat.setAttribute('aria-hidden', String(!opening));
+  button.setAttribute('aria-expanded', String(opening));
+  if(opening && !linoOpened){
+    linoOpened = true;
+    addLinoMessage('أهلاً بك في NEW LINO INFINITY 🌍<br>أنا لينو، المساعدة التعريفية في هذه النسخة التجريبية.<br>كيف يمكنني مساعدتك اليوم؟');
+  }
+  if(opening) document.getElementById('lino-input').focus();
+}
+
+function addUserMessage(text){
+  const box = document.getElementById('lino-msgs');
+  const item = document.createElement('div');
+  item.className = 'msg user';
+  item.textContent = text;
+  box.appendChild(item);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addLinoMessage(trustedHtml){
+  const box = document.getElementById('lino-msgs');
+  const item = document.createElement('div');
+  item.className = 'msg lino';
+  item.innerHTML = trustedHtml;
+  box.appendChild(item);
+  box.scrollTop = box.scrollHeight;
+}
+
+function askLino(question){
+  addUserMessage(question);
+  replyLino(question);
+}
+
+function sendLino(){
+  const input = document.getElementById('lino-input');
+  const question = input.value.trim();
+  if(!question) return;
+  addUserMessage(question);
+  input.value = '';
+  replyLino(question);
+}
+
+function replyLino(question){
+  const q = question.toLocaleLowerCase('ar');
+  let answer = '';
+
+  if(q.includes('خدمات') || q.includes('عشر') || q.includes('الوحدات')){
+    answer = 'خدمات NEW LINO العشر:<br>1. LINO AI - الذكاء الاصطناعي<br>2. LINO SIM - الاتصالات<br>3. LINO PAY - المدفوعات<br>4. LINO CAP - البطاقات<br>5. LINO APP - التواصل<br>6. LINO LEARN - التعليم<br>7. LINO TALK - الإعلام<br>8. LINO SWITCH - التنقل<br>9. LINO TOUCH - التحكم<br>10. LINO PRIME - العضويات والامتيازات.<br><br>بعض الوحدات لها نماذج محلية تجريبية، والبقية قيد التطوير أو التخطيط.';
+  } else if(q.includes('طاقم') || q.includes('مساعد') || q.includes('فريق')){
+    answer = 'قيادة المشروع:<br><b>إبراهيم</b> - FOUNDER &amp; OWNER<br><b>LINO</b> - EXECUTIVE DIRECTOR<br><br>المساعدون التسعة:<br>YASER، YAMEN، YOUSSEF، AYA، MAHMOUD، PALESTINE، MIRA، RAKAN، LEO.<br><br>هذه النسخة تعرض الهيكل والأدوار التعريفية؛ ربط وكلاء مستقلين فعلياً يأتي في مرحلة التكامل.';
+  } else if(q.includes('تعلم') || q.includes('دراسة') || q.includes('مدرسة')){
+    answer = 'التعليم من مجالات NEW LINO المهمة. تتولى LINO LEARN هذا المجال، والاختصاص التعليمي المقترح للمساعدين YASER وYAMEN. الوحدة قيد التطوير حالياً، ويمكنك كتابة سؤالك الدراسي هنا للحصول على رد تعريفي محدود في هذه النسخة.';
+  } else if(q.includes('حساب') || q.includes('اشتراك') || q.includes('انضم') || q.includes('تسجيل')){
+    answer = 'نخطط لهوية موحدة باسم LINO ONE للوصول إلى خدمات المنظومة. التسجيل الفعلي غير متاح في هذه الصفحة التجريبية، وسيُعلن عنه بعد بناء نظام الحسابات والتحقق منه.';
+  } else if(q.includes('دعم') || q.includes('مشكلة') || q.includes('تواصل')){
+    answer = 'يمكنني توضيح معلومات المنظومة في هذه النسخة، لكن لا يوجد حتى الآن نظام تذاكر دعم أو تحويل مباشر إلى فريق خدمة العملاء. لا ترسل كلمات مرور أو بيانات مالية أو معلومات شخصية حساسة هنا.';
+  } else if(q.includes('من انت') || q.includes('مين') || q.includes('من هي لينو')){
+    answer = 'أنا LINO، المساعدة الرقمية المقترحة والمديرة التنفيذية ضمن الهيكل التنظيمي لـ NEW LINO INFINITY. في هذه الصفحة أعمل بنظام أسئلة شائعة محلي، ولم يتم ربطي بعد بنموذج ذكاء اصطناعي خارجي أو بالمساعدين كوكلاء مستقلين.';
+  } else if(q.includes('ما هي') || q.includes('new lino') || q.includes('شو') || q.includes('عرف')){
+    answer = 'NEW LINO INFINITY منظومة رقمية قيد البناء تجمع عشر وحدات خدمية ضمن تجربة مترابطة. رسالتنا: تكنولوجيا تجمعنا، ومعرفة تطورنا، وإنسانية توجهنا.';
+  } else if(q.includes('pay') || q.includes('محفظ') || q.includes('دفع') || q.includes('فلوس')){
+    answer = 'LINO PAY لديها نموذج محاكاة محلي تجريبي بأرصدة افتراضية فقط. لا توجد أموال حقيقية أو تحويلات مالية حقيقية مرتبطة بهذه الصفحة.';
+  } else if(q.includes('prime') || q.includes('باق') || q.includes('عضوي')){
+    answer = 'LINO PRIME لديها واجهة أولية تجريبية. الباقات والاشتراكات الفعلية غير مفعلة في هذه الصفحة.';
+  } else if(q.includes('سلام') || q.includes('مرحبا') || q.includes('هلا') || q.includes('اهلا')){
+    answer = 'أهلاً وسهلاً بك في NEW LINO INFINITY 💜 كيف يمكنني مساعدتك؟';
+  } else {
+    answer = 'وصل سؤالك. هذه النسخة هي المرحلة الأولى من LINO AI CHAT وتعتمد على ردود محلية للأسئلة الشائعة، لذلك قد لا تفهم كل الأسئلة بعد. جرّب السؤال عن الخدمات أو الطاقم أو التعليم أو الحساب أو LINO PAY.';
+  }
+
+  addLinoMessage(answer);
+}
+
+document.getElementById('lino-input').addEventListener('keydown', function(event){
+  if(event.key === 'Enter') sendLino();
+});
+</script>
+</body>
+</html>
