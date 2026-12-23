@@ -1,195 +1,60 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07070f">
-<title>NEW LINO INFINITY - عشرة على عشرة... والكل في واحد</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:#07070f;color:#fff;margin:0;line-height:1.6}
-header{background:linear-gradient(135deg,#6a5cff 0%,#00d4ff 100%);padding:60px 20px 40px;text-align:center}
-header h1{font-size:46px;margin:0;letter-spacing:1px}
-header .tag{font-size:24px;font-weight:bold;margin:10px 0}
-header p{opacity:.95;max-width:700px;margin:10px auto}
-.badge{display:inline-block;background:rgba(0,0,0,.3);padding:6px 14px;border-radius:20px;font-size:13px;margin:4px}
-nav{position:sticky;top:0;background:#0f0f1e;padding:12px;text-align:center;z-index:100;border-bottom:1px solid #222;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-nav a{color:#fff;text-decoration:none;margin:0 7px;font-size:14px}
-nav a:hover{color:#a78bfa}
-section{max-width:1000px;margin:auto;padding:35px 20px}
-h2{text-align:center;font-size:28px;margin-bottom:8px}
-.sub{text-align:center;color:#aaa;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:#151528;border:1px solid #2a2a45;padding:20px;border-radius:16px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#6a5cff}
-.card b{font-size:17px;color:#c4b5fd}
-.card p{font-size:14px;color:#ccc;margin:8px 0}
-.status{font-size:11px;padding:4px 10px;border-radius:20px;display:inline-block}
-.ready{background:#065f46;color:#a7f3d0}
-.dev{background:#92400e;color:#fde68a}
-.future{background:#333;color:#ccc}
-.owner-box{background:linear-gradient(135deg,#2a1a00,#3a2a00);border:2px solid #facc15;padding:22px;border-radius:16px;text-align:center}
-.leader-box{background:linear-gradient(135deg,#2e1a5e,#1a3a5e);border:1px solid #6a5cff;padding:20px;border-radius:16px;text-align:center;margin:16px 0}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:15px}
-.member{background:#1c1c2e;border:1px solid #333;padding:14px;border-radius:12px;text-align:center}
-.member b{color:#fff}
-.member span{font-size:12px;color:#a78bfa;display:block}
-.member small{font-size:11px;color:#aaa}
-.principles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.principles span{background:#222;padding:10px 14px;border-radius:20px;font-size:13px;border:1px solid #333}
-.formula{text-align:center;background:#1a1a2e;padding:20px;border-radius:14px;margin-top:20px;font-size:18px;font-weight:bold;color:#a78bfa}
-.notice{max-width:900px;margin:20px auto;background:#211b12;border:1px solid #8a6428;color:#f6dfae;padding:14px 18px;border-radius:12px;font-size:13px}
-footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px solid #222}
-#lino-btn{position:fixed;bottom:20px;left:20px;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#6a5cff,#00d4ff);border:none;font-size:30px;cursor:pointer;z-index:9999;box-shadow:0 8px 25px rgba(106,92,255,.6)}
-#lino-chat{position:fixed;bottom:92px;left:20px;width:360px;max-width:calc(100vw - 32px);height:min(520px,calc(100vh - 125px));background:#111126;border:1px solid #444;border-radius:18px;display:none;flex-direction:column;overflow:hidden;z-index:9999;direction:rtl;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#lino-head{background:linear-gradient(135deg,#6a5cff,#00d4ff);padding:14px;color:#fff}
-#lino-head b{font-size:16px}
-#lino-head span{font-size:12px;opacity:.95}
-#lino-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#0a0a12}
-.msg{padding:10px 12px;border-radius:14px;max-width:88%;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.msg.lino{background:#1c1c2e;color:#fff;align-self:flex-start;border:1px solid #333}
-.msg.user{background:#6a5cff;color:#fff;align-self:flex-end;white-space:pre-wrap}
-.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#111126}
-.quick button{background:#222;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
-#lino-input-area{display:flex;padding:10px;gap:8px;background:#1c1c2e}
-#lino-input{min-width:0;flex:1;padding:11px;border-radius:10px;border:1px solid #333;background:#0a0a12;color:#fff;outline:none}
-#lino-send{background:#6a5cff;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
-@media(max-width:600px){header{padding:42px 16px 30px}header h1{font-size:32px}header .tag{font-size:20px}section{padding:28px 16px}h2{font-size:24px}}
-</style>
-</head>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6a5cff"><title>NEW LINO INFINITY - 2027</title><link rel="manifest" href="/manifest.json">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b021a;color:#fff;font-family:Segoe UI,Tahoma,sans-serif}header{padding:28px 16px;text-align:center;background:linear-gradient(180deg,#2e1a5e,#6a5cff 60%,#a78bfa);border-bottom:3px solid #ffd700}.robot{width:130px;height:130px;border-radius:50%;border:4px solid #ffd700;background:#fff;cursor:pointer;box-shadow:0 0 25px #ffd700}h1{font-size:clamp(28px,7vw,48px);margin:8px 0;background:linear-gradient(90deg,#fff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.quran{max-width:750px;margin:16px auto;background:#1a1033;border:2px solid #ffd700;border-radius:18px;padding:16px;text-align:center}.quran p{font-size:19px;line-height:2;color:#ffe9a8}main{max-width:900px;margin:auto;padding:16px}.panel,.card{background:#1a1033;border:1px solid #4c2a8a;border-radius:18px;padding:16px;margin:12px 0}.auth{max-width:600px;margin:16px auto}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}input,select{width:100%;padding:11px;border:0;border-radius:10px;margin:5px 0;color:#000}button{border:0;border-radius:20px;padding:10px 16px;font-weight:800;cursor:pointer;background:#6a5cff;color:#fff;margin:3px}.gold{background:#ffd700;color:#000}.muted{color:#c4b5fd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card h3{color:#e9d5ff;margin:0 0 8px}.status{font-size:12px;color:#ffd700}.hidden{display:none}#message{min-height:24px;color:#ffd700}.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:9999;overflow:auto;padding:18px}.box{max-width:650px;margin:25px auto;background:#1a1033;border:2px solid #6a5cff;border-radius:18px;padding:20px}.close{background:red}.sBtn{background:#2e1a5e;color:#fff;border:1px solid #6a5cff;padding:10px;border-radius:12px;width:100%;text-align:right;margin:5px 0;cursor:pointer}#installBanner{display:none;position:fixed;bottom:0;left:0;right:0;background:#1a1033;border-top:2px solid #ffd700;padding:14px;text-align:center;z-index:10000}footer{text-align:center;color:#a78bfa;padding:22px}</style></head>
 <body>
-<header>
-<h1>NEW LINO INFINITY</h1>
-<div class="tag">عشرة على عشرة... والكل في واحد.</div>
-<p>منصة واحدة، عوالم متعددة، وهدف واحد: خدمة الإنسان.</p>
-<p>نعمل على بناء منظومة رقمية متكاملة تجمع عشر خدمات وعوالم مختلفة ضمن تجربة واحدة.</p>
-<div><span class="badge">من غزة إلى العالم 🌍</span><span class="badge">تكنولوجيا تجمعنا</span><span class="badge">إنسانية توجهنا</span></div>
-</header>
-<nav>
-<a href="#login">دخول</a>
-<a href="#services">الخدمات العشر</a>
-<a href="#team">القيادة والطاقم</a>
-<a href="#principles">مبادئنا</a>
-<a href="#vision">رؤيتنا</a>
-</nav>
-<section id="login">
-<h2>🔐 دخول LINO ONE - حقيقي على الخادم</h2>
-<p class="sub">سجل حساب وجرب - بينحفظ على الخادم فعلاً</p>
-<div style="max-width:500px;margin:auto;background:#151528;padding:20px;border-radius:16px">
-<input id="u" placeholder="اسم المستخدم" style="width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;color:#000">
-<input id="p" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;color:#000">
-<button onclick="reg()" style="background:#FFD700;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer">إنشاء حساب</button>
-<button onclick="login()" style="background:#00d4ff;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer">دخول</button>
-<p id="authMsg"></p><p id="who">سجل دخول لتفعيل كل الخدمات</p>
-</div>
+<header><img class="robot" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" onclick="installApp()" title="اضغط لتثبيت التطبيق"><h1>NEW LINO INFINITY</h1><p style="font-weight:800">واجهة لينو 2027 — عشرة على عشرة... والكل في واحد 💜</p><p>🔔 الافتتاح النهائي — من غزة إلى العالم 🌍</p><button onclick="ringBells()" style="background:#ffd700;color:#000">🔔 أجراس الافتتاح</button><p style="font-size:12px;color:#ffd700">اضغط على روبوت لينو لتثبيت التطبيق 📲</p></header>
+<div class="quran"><b style="color:#ffd700">📖 القرآن الكريم — كما اتفقنا</b><p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</p><small>سورة الفاتحة — افتتاح NEW LINO INFINITY 2027</small></div>
+
+<section class="panel" style="max-width:750px;margin:auto"><h2 style="text-align:center;margin:0">🤖 محادثة لينو — بالوسط — 2027</h2><p style="text-align:center;color:#c4b5fd">لينو هي الشخصية الثابتة - المديرة - المتحدثة الذكية التفاعلية - معك منذ الولادة حتى نهاية حياتك</p><div id="linoChatBox" style="background:#0b021a;border-radius:12px;padding:12px;min-height:120px;max-height:220px;overflow:auto"><div style="background:#2e1a5e;padding:10px;border-radius:12px;margin:6px">🤖 لينو: أهلاً بيك في 2027 💜 - انا لينو - المديرة - وطاقمي معي - مال وصحة وتعلم وقانون واتصالات وفيديو ومشتريات ومنسق وبيت وسيارة وأكل - بالبيت والعمل والشركة والمدرسة والعيادة والمطار والسوق - بكل الحياة - من الولادة حتى النهاية - اسألني</div></div><div style="display:flex;gap:6px"><input id="linoInput" placeholder="اكتب للينو هون..."><button onclick="sendToLino()" style="background:#ffd700;color:#000">إرسال ➜</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="quickLino('شو خدمات لينو؟')">شو خدمات لينو؟</button><button onclick="quickLino('افتح PAY')">افتح PAY 💳</button><button onclick="quickLino('مين طاقمك؟')">مين طاقمك؟ 👥</button></div></section>
+
+<!-- الرقابة الأبوية + اجتماع جماعي -->
+<section class="panel" style="max-width:750px;margin:16px auto"><h2 style="text-align:center;color:#ffd700;margin:0">👨‍👩‍👧 الرقابة الأبوية + اجتماع جماعي مع لينو</h2>
+<div style="background:#0b021a;padding:12px;border-radius:12px;margin:8px 0"><b>👨‍👩‍👧 الرقابة الأبوية</b><br><label style="font-size:13px">وضع الطفل: <select id="childMode" onchange="setChildMode()" style="width:auto;padding:6px"><option value="off">معطل - للكبار</option><option value="child">طفل - 3-12 سنة - آمن</option><option value="teen">مراهق - 13-17 سنة - بإشراف</option></select></label><br><label style="font-size:13px">PIN الأهل: <input id="parentPin" type="password" placeholder="4 أرقام" style="width:120px;padding:6px"></label> <button onclick="saveParent()" style="background:#ffd700;color:#000">💾 حفظ إعدادات الأهل</button><br><label style="font-size:13px"><input type="checkbox" id="blockMoney"> 🚫 امنع التحويل والمحفظة للطفل</label><br><label style="font-size:13px"><input type="checkbox" id="blockChat" checked> 🚫 امنع المحادثة مع الغرباء - بس مع لينو وطاقمها</label><br><label style="font-size:13px">وقت الاستخدام: <select id="timeLimit" style="width:auto;padding:6px"><option>30 دقيقة</option><option>1 ساعة</option><option>2 ساعة</option><option>بدون حد</option></select></label><p id="parentResult" style="font-size:13px;color:#ffd700"></p></div>
+<div style="background:#0b021a;padding:12px;border-radius:12px;margin:8px 0"><b>👥 اجتماع كامل - محادثة جماعية - من أي جوال</b><br><p style="font-size:13px">كود الاجتماع: <b id="meetCode" style="color:#ffd700">LINO-GROUP-1234</b> <button onclick="newMeet()" style="background:#6a5cff">🔄 اجتماع جديد</button></p><div style="display:flex;gap:6px"><input id="meetName" placeholder="اسمك - مثلا: أحمد"><input id="meetCodeInput" placeholder="اكتب كود الاجتماع"></div><button onclick="joinMeet()" style="background:#ffd700;color:#000;width:100%">👥 ادخل الاجتماع - من جوالك</button><p style="font-size:13px">الأعضاء: <span id="meetMembers">لينو فقط 🤖</span></p><div id="meetChat" style="background:#1a1033;padding:10px;border-radius:10px;min-height:120px;max-height:220px;overflow:auto"><div style="background:#2e1a5e;padding:8px;border-radius:10px;margin:4px">🤖 لينو: أهلاً بالاجتماع الجماعي 💜 - الكل بيحكي معي بنفس المحادثة - اجتماع كامل</div></div><div style="display:flex;gap:6px;margin-top:6px"><input id="meetMsg" placeholder="اكتب رسالة - الكل بيشوفها..."><button onclick="sendMeet()" style="background:#ffd700;color:#000">إرسال للكل ➜</button></div><p style="font-size:12px;color:#c4b5fd">ابعث الكود لأصدقائك - كل واحد من جواله - بنفس المحادثة - بالبرامج العشرة</p><p id="meetResult" style="font-size:13px;color:#ffd700"></p></div>
 </section>
-<section id="services">
-<h2>خدماتنا العشر</h2>
-<p class="sub">عشر وحدات متخصصة، لكل وحدة مهمتها واستقلالها، وتعمل ضمن منظومة مترابطة.</p>
-<div class="grid">
-<div class="card"><b>1. LINO AI</b><p>الذكاء الاصطناعي - مساعد ذكي للفهم والتفكير والتعلم والعمل.</p><span class="status dev">واجهة محادثة تجريبية v1.0</span><br><small style="color:#aaa">بقيادة LINO وبمشاركة الطاقم وفق مراحل الربط</small></div>
-<div class="card"><b>2. LINO SIM</b><p>الاتصالات - الشرائح والأرقام وخدمات الاتصال.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">RAKAN + LEO</small></div>
-<div class="card"><b>3. LINO PAY</b><p>المدفوعات - المحافظ والتحويلات وإدارة الأموال.</p><span class="status dev">محاكاة محلية تجريبية v1.0</span><br><small style="color:#aaa">MAHMOUD + RAKAN</small></div>
-<div class="card"><b>4. LINO CAP</b><p>البطاقات - البطاقات والاعتمادات ووسائل الدفع والشراء.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">MAHMOUD + YOUSSEF</small></div>
-<div class="card"><b>5. LINO APP</b><p>التواصل - المراسلات والمجتمعات والتواصل الاجتماعي.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">AYA + MIRA</small></div>
-<div class="card"><b>6. LINO LEARN</b><p>التعليم - مدرسة رقمية وتعلم شخصي وتعليم عالمي.</p><span class="status dev">قيد التطوير</span><br><small style="color:#aaa">YASER + YAMEN</small></div>
-<div class="card"><b>7. LINO TALK</b><p>الإعلام - الفيديو والمكالمات والبث والمحتوى.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">AYA + MIRA</small></div>
-<div class="card"><b>8. LINO SWITCH</b><p>التنقل - الخرائط والملاحة والنقل والتوصيل.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">LEO + RAKAN</small></div>
-<div class="card"><b>9. LINO TOUCH</b><p>التحكم - التفاعل مع الأجهزة وإمكانية الوصول.</p><span class="status future">مستقبلية / قيد التخطيط</span><br><small style="color:#aaa">RAKAN + LEO</small></div>
-<div class="card"><b>10. LINO PRIME</b><p>الامتيازات - العضويات والباقات والخدمات المتقدمة.</p><span class="status dev">واجهة أولية تجريبية v2.1</span><br><small style="color:#aaa">MAHMOUD + YOUSSEF</small></div>
-</div>
-<div class="notice">تنبيه الشفافية: هذه الصفحة نموذج محلي تجريبي. وجود واجهة أو محاكاة لا يعني أن الخدمة متصلة بمزود خارجي أو جاهزة للاستخدام التجاري. لا تُعلن أي خدمة كمتاحة فعلياً إلا بعد الربط والتشغيل والاختبار.</div>
-</section>
-<section id="team">
-<h2>القيادة والطاقم التنفيذي</h2>
-<p class="sub">NEW LINO – AI MANAGEMENT &amp; EXECUTIVE TEAM v1.0</p>
-<div class="owner-box"><b style="font-size:19px">IBRAHIM - FOUNDER &amp; OWNER</b><br><span style="color:#fde68a">المؤسس وصاحب الرؤية والقرار النهائي</span></div>
-<div class="leader-box"><b style="font-size:18px">LINO - EXECUTIVE DIRECTOR</b><br><span style="color:#c4b5fd">المديرة التنفيذية - القيادة والتنسيق والمراجعة</span><br><small style="color:#ddd">تستقبل المهام، وتقترح توزيعها، وتراجع النتائج، وترفع التقارير لإبراهيم.</small></div>
-<div class="team-grid">
-<div class="member"><b>YASER</b><span>ياسر</span><small>التعليم والطفولة والبيئة الآمنة</small></div>
-<div class="member"><b>YAMEN</b><span>يامن</span><small>الدراسة والعمل والإنتاجية</small></div>
-<div class="member"><b>YOUSSEF</b><span>يوسف</span><small>البحث والتحليل والمعرفة</small></div>
-<div class="member"><b>AYA</b><span>آية</span><small>التواصل وخدمة المستخدمين</small></div>
-<div class="member"><b>MAHMOUD</b><span>محمود</span><small>الإدارة والتشغيل والمتابعة</small></div>
-<div class="member"><b>PALESTINE</b><span>فلسطين</span><small>الشؤون الإنسانية والمجتمعية</small></div>
-<div class="member"><b>MIRA</b><span>ميرا</span><small>الإبداع والتصميم وتجربة المستخدم</small></div>
-<div class="member"><b>RAKAN</b><span>راكان</span><small>التقنية والأمن ومراقبة الأنظمة</small></div>
-<div class="member"><b>LEO</b><span>ليو</span><small>التطوير والابتكار والتكامل</small></div>
-</div>
-<p style="text-align:center;margin-top:18px;font-weight:bold">ONE FOUNDER – ONE LEADER – NINE SPECIALIZED AI ASSISTANTS – TEN INTEGRATED SERVICES</p>
-<p style="text-align:center;color:#a78bfa">ONE TEAM – ONE VISION – NEW LINO INFINITY</p>
-</section>
-<section id="principles">
-<h2>ما الذي يميزنا؟</h2>
-<div class="principles">
-<span>1. هوية واحدة - حساب واحد</span><span>2. ذكاء واحد متكامل</span><span>3. الخدمات تعمل معاً</span><span>4. الإنسان يحتفظ بالقرار</span><span>5. الأمان والخصوصية</span><span>6. التكنولوجيا للجميع</span><span>7. المسؤولية الإنسانية</span>
-</div>
-<div class="formula">ذكاء + تكامل + أمان + سهولة + إنسانية = LINO</div>
-</section>
-<section id="vision">
-<h2>رؤيتنا</h2>
-<p style="text-align:center">أن نجعل التكنولوجيا وسيلة للتعلم والعمل والتواصل والابتكار وتحسين حياة الناس.<br>لا نريد مجرد جمع الخدمات، بل جعلها أكثر فائدة للإنسان عندما تعمل معاً.</p>
-<p style="text-align:center;color:#a78bfa;font-weight:bold">NEW LINO INFINITY - من غزة إلى العالم.</p>
-</section>
-<footer>
-NEW LINO INFINITY © 2026 - LINO CORE | LINO ONE | NEW LINO OWNER<br>
-اضغط على زر 💜 أسفل الشاشة لتجربة نموذج محادثة لينو.
-</footer>
-<button id="lino-btn" type="button" onclick="toggleLino()">💜</button>
-<div id="lino-chat">
-<div id="lino-head"><b>LINO - لينو 💜</b><br><span>نموذج محادثة تجريبي | FAQ v1.0</span></div>
-<div id="lino-msgs"></div>
-<div class="quick">
-<button type="button" onclick="askLino('ما هي NEW LINO؟')">ما هي NEW LINO؟</button>
-<button type="button" onclick="askLino('ما الخدمات؟')">الخدمات العشر</button>
-<button type="button" onclick="askLino('كيف أتعلم؟')">التعلم</button>
-<button type="button" onclick="askLino('من هو الطاقم؟')">الطاقم</button>
-</div>
-<div id="lino-input-area">
-<input id="lino-input" type="text" maxlength="500" placeholder="اكتب سؤالك...">
-<button id="lino-send" type="button" onclick="sendLino()">إرسال</button>
-</div>
-</div>
+
+<main>
+<section class="panel auth"><h2>🔐 LINO ONE — حساب واحد</h2><div class="row"><input id="username" placeholder="اسم المستخدم"><input id="email" type="email" placeholder="البريد الإلكتروني"></div><input id="password" type="password" placeholder="كلمة المرور — 10 أحرف على الأقل"><button class="gold" id="register">إنشاء حساب</button><button id="login">دخول</button><button id="logout" class="hidden">خروج</button><p id="message"></p><div id="profile" class="hidden muted"></div></section>
+<section class="panel" style="text-align:center;border:2px solid #ffd700"><h2 style="color:#ffd700;margin:0">🪪 هوية لينو الرقمية — ثابتة</h2><p>الاسم: NEW LINO INFINITY 🤖<br>الهوية: <b style="color:#ffd700">LINO-ID-2027-0001</b> | الرقم: <b>LINO-1001</b><br>الإيميل الثابت: <b>lino@lino.infinity</b><br>المحفظة الثابتة: <b>LINO-WALLET-2027</b><br>البصمة السحرية: <b>LINO-FINGER-0001</b><br>من غزة 🇵🇸 إلى العالم 🌍</p><div style="background:#fff;color:#000;padding:8px;border-radius:10px">🔳 باركود لينو الثابت<br>████████ ▓▓ ████ ▓▓<br>LINO-1001</div><button onclick="copyText('LINO-ID-2027-0001')">📋 انسخ الهوية</button><button onclick="copyText('lino@lino.infinity')">📧 انسخ الإيميل</button><button onclick="copyText('LINO-FINGER-0001')">👆 انسخ البصمة</button><p id="copyResult" style="font-size:13px"></p></section>
+<section class="panel" style="text-align:center"><h2 style="color:#ffd700;margin:0">👶 لينو وطاقمها معك — منذ الولادة حتى نهاية حياتك 💜</h2><p style="color:#c4b5fd">لينو رفيقة حياة - بتمشي معك - بكل مرحلة</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;text-align:right"><div style="background:#0b021a;padding:12px;border-radius:12px">👶 <b>الولادة 0-2</b><br><small>ركان - صحة - فلسطين - ذكريات</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">🧒 <b>الطفولة 3-6</b><br><small>ياسر - تعلم ولعب - آية - أمان</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">🎒 <b>المدرسة 7-17</b><br><small>ياسر - دراسة - ليو - مصروف - يامن - هوية</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">🎓 <b>الجامعة 18-25</b><br><small>يوسف - منسق - آية 2 - مشتريات - محمود - بيت</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">💼 <b>العمل 26-40</b><br><small>ليو - مال وشركة - يامن - قانون - يوسف - مواعيد</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">💍 <b>الزواج والعائلة</b><br><small>لينو - تنسيق - فلسطين - بيت وذكريات</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">👴 <b>الكبر والصحة 50+</b><br><small>ركان - صحة وعيادة - محمود - بيت وأمان</small></div><div style="background:#0b021a;padding:12px;border-radius:12px">🕊️ <b>حتى النهاية</b><br><small>لينو وطاقمها - ذكريات - عائلة - باحترام</small></div></div><p><button onclick="pickLife('طفل - ولادة')" style="background:#2e1a5e">👶 انا طفل</button><button onclick="pickLife('مدرسة')" style="background:#2e1a5e">🎒 مدرسة</button><button onclick="pickLife('جامعة')" style="background:#2e1a5e">🎓 جامعة</button><button onclick="pickLife('عمل')" style="background:#2e1a5e">💼 عمل</button><button onclick="pickLife('عائلة')" style="background:#2e1a5e">💍 عائلة</button><button onclick="pickLife('كبير')" style="background:#2e1a5e">👴 كبير</button></p><p id="lifeResult" style="background:#0b021a;padding:10px;border-radius:10px"></p></section>
+<section class="panel"><h2 style="text-align:center;color:#ffd700">👑 طاقم لينو — مكتب استشاري كامل</h2><p style="text-align:center;color:#c4b5fd">لينو المديرة + طاقمها - بيديروا شؤونك - بكل الحياة - فيك تبدل أي اسم وتضيف مساعد جديد - لحد 50</p><div style="background:#0b021a;padding:12px;border-radius:12px;display:flex;gap:6px;flex-wrap:wrap"><input id="newName" placeholder="اسم مساعد جديد" style="flex:1"><select id="newRole" style="flex:1"><option>مال</option><option>صحة</option><option>تعلم</option><option>قانون</option><option>اتصالات</option><option>فيديو وصور</option><option>مشتريات</option><option>منسق عمل</option><option>بيت</option><option>سيارة</option><option>أكل</option><option>مدرسة</option><option>عيادة</option><option>مطار</option><option>سوق</option></select><button onclick="addAssistant()" style="background:#ffd700;color:#000">➕ أضف مساعد</button><button onclick="resetTeam()">↩️ رجّع الأسامي</button></div><p id="teamCount" style="text-align:center;color:#ffd700"></p><div id="teamGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px"></div><div id="teamChat" style="background:#0b021a;padding:12px;border-radius:12px;margin-top:12px">👆 اختر مساعد واحكي معه</div><p style="font-size:12px;color:#c4b5fd">⚠️ المساعدين تفاعليين جوا الموقع - مش أطباء أو محامين حقيقيين - الحالات الطبية والقانونية لازم مختص حقيقي - الأرقام والبريد والمحافظ والباركودات داخلية ثابتة جوا الموقع - مش أرقام اتصالات حقيقية - الحقيقي PENDING</p></section>
+<h2>🌐 خدمات LINO العشر — كلها بتفتح</h2><section id="services" class="grid"><div class="panel">تحميل الخدمات...</div></section>
+<footer>NEW LINO INFINITY © 2027 | LINO ONE | واجهة 2027</footer>
+</main>
+<div style="text-align:center;padding:12px;font-size:22px;cursor:pointer" onclick="magicTap()">♾️ LINO 🤖 ✨ 💜<br><small style="font-size:11px;color:#999">اضغط 5 مرات - لوحة التحكم</small></div>
+<div class="modal" id="serviceModal"><div class="box"><button class="close" onclick="closeService()">✕ إغلاق</button><h2 id="sTitle"></h2><p id="sDesc" style="color:#ccc"></p><div id="sContent"></div><p id="sResult" style="background:#0b021a;padding:12px;border-radius:10px"></p></div></div>
+<div id="installBanner"><b>📲 ثبّت NEW LINO INFINITY 2027</b><br><small>واجهة لينو 2027 - بتشتغل بدون نت</small><br><button onclick="installApp()" style="background:#ffd700;color:#000">ثبّت الآن</button><button onclick="dismissInstall()" style="background:#333">بعدين</button></div>
+<audio id="bellSound" src="https://assets.mixkit.co/sfx/preview/mixkit-bell-notification-933.mp3"></audio>
 <script>
-// === LINO ONE - دخول حقيقي - تعريف واحد فقط ===
-let token = localStorage.getItem('lino_token') || '';
-async function reg(){
-  let r = await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});
-  let d = await r.json();
-  if(d.ok){ token=d.token; localStorage.setItem('lino_token',token); document.getElementById('who').innerText='أهلا '+d.user.username; document.getElementById('authMsg').innerText='تم إنشاء حسابك على الخادم ✅'; }
-  else document.getElementById('authMsg').innerText=d.msg;
-}
-async function login(){
-  let r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});
-  let d = await r.json();
-  if(d.ok){ token=d.token; localStorage.setItem('lino_token',token); document.getElementById('who').innerText='أهلا '+d.user.username; document.getElementById('authMsg').innerText='دخلت ✅'; }
-  else document.getElementById('authMsg').innerText=d.msg;
-}
-if(token) document.getElementById('who').innerText='مسجل دخول ✅';
-// === LINO CHAT FAQ - مرة واحدة فقط ===
-let linoOpened = false;
-function toggleLino(){
-  const chat=document.getElementById('lino-chat'); const opening=chat.style.display!=='flex';
-  chat.style.display=opening?'flex':'none';
-  if(opening && !linoOpened){ linoOpened=true; addLinoMessage('أهلاً بك في NEW LINO INFINITY 🌍<br>أنا لينو، المساعدة التعريفية في هذه النسخة التجريبية.<br>كيف يمكنني مساعدتك اليوم؟'); }
-}
-function addUserMessage(text){ const box=document.getElementById('lino-msgs'); const item=document.createElement('div'); item.className='msg user'; item.textContent=text; box.appendChild(item); box.scrollTop=box.scrollHeight; }
-function addLinoMessage(html){ const box=document.getElementById('lino-msgs'); const item=document.createElement('div'); item.className='msg lino'; item.innerHTML=html; box.appendChild(item); box.scrollTop=box.scrollHeight; }
-function askLino(q){ addUserMessage(q); replyLino(q); }
-function sendLino(){ const input=document.getElementById('lino-input'); const q=input.value.trim(); if(!q) return; addUserMessage(q); input.value=''; replyLino(q); }
-function replyLino(question){
-  const q=question.toLocaleLowerCase('ar'); let answer='';
-  if(q.includes('خدمات')||q.includes('عشر')) answer='خدمات NEW LINO العشر:<br>1. AI<br>2. SIM<br>3. PAY<br>4. CAP<br>5. APP<br>6. LEARN<br>7. TALK<br>8. SWITCH<br>9. TOUCH<br>10. PRIME';
-  else if(q.includes('طاقم')||q.includes('فريق')) answer='إبراهيم - FOUNDER & OWNER<br>LINO - EXECUTIVE DIRECTOR<br>YASER، YAMEN، YOUSSEF، AYA، MAHMOUD، PALESTINE، MIRA، RAKAN، LEO';
-  else if(q.includes('تعلم')) answer='LINO LEARN قيد التطوير - YASER و YAMEN للتعليم';
-  else if(q.includes('حساب')||q.includes('تسجيل')) answer='سجل حسابك فوق في قسم LINO ONE - بيشتغل على الخادم الحقيقي';
-  else if(q.includes('سلام')||q.includes('مرحبا')||q.includes('هلا')) answer='أهلاً وسهلاً بك في NEW LINO INFINITY 💜';
-  else if(q.includes('ما هي')||q.includes('new lino')) answer='NEW LINO INFINITY منظومة رقمية قيد البناء تجمع عشر وحدات ضمن تجربة مترابطة.';
-  else answer='وصل سؤالك. هذه النسخة FAQ محلية. جرب السؤال عن الخدمات أو الطاقم أو التعليم أو الحساب.';
-  addLinoMessage(answer);
-}
-document.getElementById('lino-input').addEventListener('keydown',function(e){ if(e.key==='Enter') sendLino(); });
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem("lino_token")||"";let currentUser=null;let cur=null;
+function ringBells(){try{document.getElementById("bellSound").play();}catch{} alert("🔔🔔🔔 أجراس الافتتاح — أهلاً بك في NEW LINO INFINITY 2027 🎉");}
+function copyText(t){try{navigator.clipboard.writeText(t);}catch{} $("copyResult").innerText="✅ تم النسخ: "+t;}
+function pickLife(stage){let m={"طفل - ولادة":"لينو 🤖: أهلاً بالبيبي 💜 - ركان بيتابع صحته - فلسطين بتحفظ ذكرياته - وانا معكم من أول يوم","مدرسة":"لينو 🤖: أهلاً بالمدرسة 🎒 - ياسر بيساعدك بالدراسة - ليو بيعلمك المصروف - يامن بيجهز هويتك","جامعة":"لينو 🤖: أهلاً بالجامعة 🎓 - يوسف بينسق مواعيدك - آية 2 بتساعدك بالمشتريات - محمود ببيتك","عمل":"لينو 🤖: أهلاً بالعمل 💼 - ليو بيدير مالك وشركتك - يامن قانونك - يوسف مواعيدك","عائلة":"لينو 🤖: أهلاً بالعائلة 💍 - انا بنسق الكل - فلسطين بتحفظ ذكريات بيتكم","كبير":"لينو 🤖: أهلاً بيك 👴 - ركان بيتابع صحتك وعيادتك - محمود بيأمن بيتك - وانا معك"};document.getElementById("lifeResult").innerText=m[stage]||"لينو معك بكل مرحلة";}
+async function api(url,options={}){const h={"Content-Type":"application/json",...(options.headers||{})};if(token)h.Authorization="Bearer "+token;const r=await fetch(url,{...options,headers:h});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.message||"تعذر إكمال الطلب.");return d;}
+function say(t){$("message").textContent=t}
+function updateAuth(){$("logout").classList.toggle("hidden",!currentUser);$("profile").classList.toggle("hidden",!currentUser);$("profile").textContent=currentUser?`👤 ${currentUser.username} | 📧 ${currentUser.email} | الاشتراك: ${currentUser.plan}`:"";$("password").value="";}
+async function register(){try{const d=await api("/api/register",{method:"POST",body:JSON.stringify({username:$("username").value,email:$("email").value,password:$("password").value})});token=d.token;localStorage.setItem("lino_token",token);currentUser=d.user;updateAuth();say("تم إنشاء حسابك.");ringBells();}catch(e){say(e.message)}}
+async function login(){try{const d=await api("/api/login",{method:"POST",body:JSON.stringify({username:$("username").value,password:$("password").value})});token=d.token;localStorage.setItem("lino_token",token);currentUser=d.user;updateAuth();say("تم تسجيل الدخول.");}catch(e){say(e.message)}}
+async function restore(){if(!token){updateAuth();return}try{const d=await api("/api/me");currentUser=d.user;updateAuth();say("الجلسة نشطة.");}catch{token="";localStorage.removeItem("lino_token");currentUser=null;updateAuth();}}
+$("register").onclick=register;$("login").onclick=login;$("logout").onclick=()=>{token="";currentUser=null;localStorage.removeItem("lino_token");updateAuth();say("تم تسجيل الخروج.");};
+function sendToLino(){let q=$("linoInput").value.trim();if(!q)return;let b=$("linoChatBox");b.innerHTML+=`<div style="background:#6a5cff;padding:10px;border-radius:12px;margin:6px">👤 انت: ${q}</div>`;$("linoInput").value="";setTimeout(()=>{let a="لينو 🤖: فهمت عليك - "+q+" - انا المديرة وطاقمي معي - افتح أي خدمة من العشرة تحت";if(q.includes("PAY"))a="لينو 🤖: PAY بتفتح من تحت - محفظة تجريبية - حسابي الثابت LINO-WALLET-2027";if(q.includes("طاقم"))a="لينو 🤖: طاقمي: ليو - ركان - ياسر - يامن - يوسف - آية - فلسطين - آية 2 - محمود - كلهم تحت - فيك تبدل أساميهم وتضيف لحد 50";b.innerHTML+=`<div style="background:#2e1a5e;padding:10px;border-radius:12px;margin:6px">🤖 ${a}</div>`;b.scrollTop=b.scrollHeight;},500);}
+function quickLino(t){$("linoInput").value=t;sendToLino();}
+// رقابة أبوية
+function setChildMode(){let m=$("childMode").value;let t=m=="child"?"👶 وضع الطفل تفعّل - محتوى آمن - بدون تحويل - بدون غريب - بس لينو وطاقمها":m=="teen"?"🧒 وضع المراهق - بإشراف - تحويل بإذن الأهل":"👨 وضع الكبار - كل شي مفتوح";$("parentResult").innerText=t;localStorage.setItem("lino_child_mode",m);}
+function saveParent(){let pin=$("parentPin").value;if(pin.length<4){$("parentResult").innerText="⚠️ اكتب PIN الأهل - 4 أرقام على الأقل";return;}localStorage.setItem("lino_parent_pin",pin);localStorage.setItem("lino_block_money",$("blockMoney").checked);localStorage.setItem("lino_time_limit",$("timeLimit").value);$("parentResult").innerText="✅ تم حفظ الرقابة الأبوية - PIN: **** - وضع: "+$("childMode").value+" - وقت: "+$("timeLimit").value;}
+// اجتماع جماعي - من أي جوال - عبر السيرفر
+let meetCode="LINO-GROUP-1234",meetName="",meetTimer=null;
+async function loadMeet(){try{let r=await fetch("/api/group/"+meetCode);let d=await r.json();$("meetMembers").innerText=(d.members||[]).join(" - ");$("meetChat").innerHTML=(d.messages||[]).map(m=>`<div style="background:${m.name.includes("لينو")?"#2e1a5e":"#6a5cff"};padding:8px;border-radius:10px;margin:4px"><b>${m.name}:</b> ${m.text}</div>`).join("");$("meetChat").scrollTop=9999;}catch{}}
+function newMeet(){meetCode="LINO-GROUP-"+Math.floor(1000+Math.random()*9000);$("meetCode").innerText=meetCode;$("meetCodeInput").value=meetCode;$("meetResult").innerText="✅ اجتماع جديد: "+meetCode+" - ابعث الكود لأصدقائك";loadMeet();}
+async function joinMeet(){meetName=$("meetName").value.trim()||"ضيف";meetCode=$("meetCodeInput").value.trim()||meetCode;$("meetCode").innerText=meetCode;if(localStorage.getItem("lino_child_mode")=="child"){let pin=prompt("وضع الطفل مفعّل - اكتب PIN الأهل:");if(pin!==localStorage.getItem("lino_parent_pin")){$("meetResult").innerText="❌ PIN غلط - اسأل بابا أو ماما";return;}}await fetch("/api/group/"+meetCode+"/message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:meetName,text:"انضم للاجتماع 👋"})});$("meetResult").innerText="✅ دخلت الاجتماع "+meetCode+" - انت "+meetName+" - كل رسالة بتشوفها الكل";if(meetTimer)clearInterval(meetTimer);meetTimer=setInterval(loadMeet,2000);loadMeet();}
+async function sendMeet(){let msg=$("meetMsg").value.trim();if(!msg)return;if(!meetName)meetName=$("meetName").value.trim()||"ضيف";if(localStorage.getItem("lino_child_mode")=="child"&&localStorage.getItem("lino_block_money")=="true"&&msg.includes("حوّل")){$("meetResult").innerText="🚫 الرقابة الأبوية منعت التحويل للطفل";return;}await fetch("/api/group/"+meetCode+"/message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:meetName,text:msg})});$("meetMsg").value="";loadMeet();}
+const DETAILS={AI:{desc:"ذكاء اصطناعي - شات ذكي",extra:'<input id="aiQ" placeholder="اسأل لينو 2027..."><button class="sBtn" onclick="askAI()">اسأل لينو 💜</button>',pending:"الربط الحقيقي مع مزود AI - PENDING"},SIM:{desc:"اتصالات - رسائل لينو والمساعدين - رقم داخلي ثابت",extra:'<p>رقم لينو: <b>LINO-1001</b> - lino@lino.infinity</p><input id="smsTo" placeholder="اكتب رقم - مثلا LINO-1002"><input id="smsText" placeholder="اكتب رسالة SMS..."><button class="sBtn" onclick="sendSMS()">📤 إرسال SMS - تجريبي</button><button class="sBtn" onclick="genNumber()">🔢 ولّد رقم داخلي جديد</button>',pending:"SMS حقيقي يحتاج مزود مرخص - PENDING"},PAY:{desc:"مدفوعات - محفظة لينو الثابتة LINO-WALLET-2027",extra:'<p>محفظة لينو الثابتة: <b>LINO-WALLET-2027</b> | رصيدك التجريبي: <b id="payBal">0 ₪</b></p><input id="payAmt" type="number" placeholder="المبلغ"><button class="sBtn" onclick="chargePay()">➕ اشحن تجريبي</button>',pending:"الدفع الحقيقي يحتاج مزود مرخص - PENDING"},CAP:{desc:"بطاقات - هوية رقمية وباركود",extra:'<button class="sBtn" onclick="makeCard()">💳 اصدر بطاقة تجريبية</button>',pending:"إصدار حقيقي يحتاج جهة إصدار - PENDING"},APP:{desc:"تواصل - مجتمعات",extra:'<input id="postText" placeholder="اكتب منشور..."><button class="sBtn" onclick="postIt()">📝 انشر</button>',pending:"المجتمع الكامل قيد التجهيز"},LEARN:{desc:"تعليم - مدرسة رقمية",extra:'<button class="sBtn" onclick="openLesson(\'درس 1\')">📚 درس 1</button><button class="sBtn" onclick="openLesson(\'درس 2\')">📚 درس 2</button>',pending:"محتوى إضافي - PENDING"},TALK:{desc:"إعلام - فيديو وبث",extra:'<button class="sBtn" onclick="startTalk()">🎥 افتح غرفة بث</button>',pending:"البث الحقيقي يحتاج مزود بث - PENDING"},SWITCH:{desc:"تنقل - خرائط وتوصيل",extra:'<button class="sBtn" onclick="orderRide()">🚗 اطلب توصيل تجريبي</button>',pending:"يحتاج مزود خرائط - PENDING"},TOUCH:{desc:"تحكم - أجهزة ووصول - تشغيل وإطفاء",extra:'<button class="sBtn" onclick="touchMode()">👆 فعّل وضع اللمس</button>',pending:"يحتاج تكامل أجهزة - PENDING"},PRIME:{desc:"امتيازات - عضويات",extra:'<button class="sBtn" onclick="choosePrime()">⭐ اشترك PRIME</button>',pending:"الاشتراك الحقيقي يحتاج بوابة دفع - PENDING"}};
+async function loadServices(){try{const d=await api("/api/services");$("services").innerHTML=d.services.map(s=>`<article class="card"><h3>${s.name} 🤖</h3><p>${DETAILS[s.id]?.desc||s.detail}</p><div class="status">2027 - بتفتح ✅ - ${s.status}</div><button onclick="openService('${s.id}')">ادخل ${s.name} ➜</button></article>`).join("");}catch(e){$("services").innerHTML=Object.keys(DETAILS).map(id=>`<article class="card"><h3>LINO ${id} 🤖</h3><p>${DETAILS[id].desc}</p><button onclick="openService('${id}')">ادخل LINO ${id} ➜</button></article>`).join("");}}
+function openService(id){cur={id,...DETAILS[id]};$("sTitle").innerText="LINO "+id+" - 2027";$("sDesc").innerText=cur.desc+" | "+cur.pending;$("sContent").innerHTML=`<p>انت داخل <b>LINO ${id}</b> الآن</p>${cur.extra}<button class="sBtn" onclick="exploreService()">🔍 استكشف</button>`;$("sResult").innerText=currentUser?`✅ مسجل - ${currentUser.username} - ${currentUser.email}`:"⚠️ سجل دخول فوق";$("serviceModal").style.display="block";}
+function closeService(){$("serviceModal").style.display="none";}
+function exploreService(){$("sResult").innerText=`🔍 LINO ${cur.id} - 2027:\n- فتحت ✅\n- ${cur.pending}`;}
+function askAI(){$("sResult").innerText="لينو 2027 🤖: سألتني: "+($("aiQ").value||"مرحبا")+"\nجوابي: جاهز يخدمك.";}
+function sendSMS(){let to=$("smsTo").value||"LINO-1002";let txt=$("smsText").value||"مرحبا";$("sResult").innerText=`📤 تم الإرسال التجريبي إلى ${to}: ${txt} ✅ - SMS حقيقي - PENDING`;}
+function genNumber(){$("sResult").innerText="🔢 رقم داخلي جديد: LINO-"+Math.floor(2000+Math.random()*8000)+" - تجريبي ✅";}
+function chargePay(){let a=parseInt($("payAmt").value
