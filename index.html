@@ -62,7 +62,6 @@ footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px s
 </style>
 </head>
 <body>
-
 <header>
 <h1>NEW LINO INFINITY</h1>
 <div class="tag">عشرة على عشرة... والكل في واحد.</div>
@@ -70,15 +69,23 @@ footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px s
 <p>نعمل على بناء منظومة رقمية متكاملة تجمع عشر خدمات وعوالم مختلفة ضمن تجربة واحدة.</p>
 <div><span class="badge">من غزة إلى العالم 🌍</span><span class="badge">تكنولوجيا تجمعنا</span><span class="badge">إنسانية توجهنا</span></div>
 </header>
-
 <nav aria-label="التنقل الرئيسي">
 <a href="#services">الخدمات العشر</a>
 <a href="#team">القيادة والطاقم</a>
 <a href="#principles">مبادئنا</a>
 <a href="#vision">رؤيتنا</a>
 </nav>
-
-<section id="services">
+<section id="login">
+<h2>🔐 دخول LINO ONE - حقيقي على الخادم</h2>
+<p class="sub">سجل حساب وجرب - بينحفظ على الخادم فعلاً</p>
+<div style="max-width:500px;margin:auto;background:#151528;padding:20px;border-radius:16px">
+<input id="u" placeholder="اسم المستخدم" style="width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;color:#000">
+<input id="p" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;color:#000">
+<button onclick="reg()" style="background:#FFD700;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer">إنشاء حساب</button>
+<button onclick="login()" style="background:#00d4ff;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer">دخول</button>
+<p id="authMsg"></p><p id="who">سجل دخول لتفعيل كل الخدمات</p>
+</div>
+</section><section id="services">
 <h2>خدماتنا العشر</h2>
 <p class="sub">عشر وحدات متخصصة، لكل وحدة مهمتها واستقلالها، وتعمل ضمن منظومة مترابطة.</p>
 <div class="grid">
@@ -95,7 +102,6 @@ footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px s
 </div>
 <div class="notice">تنبيه الشفافية: هذه الصفحة نموذج محلي تجريبي. وجود واجهة أو محاكاة لا يعني أن الخدمة متصلة بمزود خارجي أو جاهزة للاستخدام التجاري. لا تُعلن أي خدمة كمتاحة فعلياً إلا بعد الربط والتشغيل والاختبار.</div>
 </section>
-
 <section id="team">
 <h2>القيادة والطاقم التنفيذي</h2>
 <p class="sub">NEW LINO – AI MANAGEMENT &amp; EXECUTIVE TEAM v1.0</p>
@@ -115,7 +121,6 @@ footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px s
 <p style="text-align:center;margin-top:18px;font-weight:bold">ONE FOUNDER – ONE LEADER – NINE SPECIALIZED AI ASSISTANTS – TEN INTEGRATED SERVICES</p>
 <p style="text-align:center;color:#a78bfa">ONE TEAM – ONE VISION – NEW LINO INFINITY</p>
 </section>
-
 <section id="principles">
 <h2>ما الذي يميزنا؟</h2>
 <div class="principles">
@@ -123,18 +128,15 @@ footer{text-align:center;padding:25px;color:#aaa;font-size:13px;border-top:1px s
 </div>
 <div class="formula">ذكاء + تكامل + أمان + سهولة + إنسانية = LINO</div>
 </section>
-
 <section id="vision">
 <h2>رؤيتنا</h2>
 <p style="text-align:center">أن نجعل التكنولوجيا وسيلة للتعلم والعمل والتواصل والابتكار وتحسين حياة الناس.<br>لا نريد مجرد جمع الخدمات، بل جعلها أكثر فائدة للإنسان عندما تعمل معاً.</p>
 <p style="text-align:center;color:#a78bfa;font-weight:bold">NEW LINO INFINITY - من غزة إلى العالم.</p>
 </section>
-
 <footer>
 NEW LINO INFINITY © 2026 - LINO CORE | LINO ONE | NEW LINO OWNER<br>
 اضغط على زر 💜 أسفل الشاشة لتجربة نموذج محادثة لينو.
 </footer>
-
 <!-- LINO AI CHAT v1.0 - المرحلة الأولى: أسئلة شائعة محلية -->
 <button id="lino-btn" type="button" aria-label="افتح محادثة لينو" aria-controls="lino-chat" aria-expanded="false" onclick="toggleLino()">💜</button>
 <div id="lino-chat" role="dialog" aria-label="محادثة لينو" aria-hidden="true">
@@ -151,10 +153,10 @@ NEW LINO INFINITY © 2026 - LINO CORE | LINO ONE | NEW LINO OWNER<br>
     <button id="lino-send" type="button" onclick="sendLino()">إرسال</button>
   </div>
 </div>
-
-<script>
+let token=localStorage.getItem('lino_token')||'';
+async function reg(){let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});let d=await r.json();if(d.ok){token=d.token;localStorage.setItem('lino_token',token);document.getElementById('who').innerText='أهلا '+d.user.username;document.getElementById('authMsg').innerText='تم إنشاء حسابك على الخادم ✅'}else document.getElementById('authMsg').innerText=d.msg}
+async function login(){let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});let d=await r.json();if(d.ok){token=d.token;localStorage.setItem('lino_token',token);document.getElementById('who').innerText='أهلا '+d.user.username;document.getElementById('authMsg').innerText='دخلت ✅'}else document.getElementById('authMsg').innerText=d.msg}<script>
 let linoOpened = false;
-
 function toggleLino(){
   const chat = document.getElementById('lino-chat');
   const button = document.getElementById('lino-btn');
@@ -168,7 +170,6 @@ function toggleLino(){
   }
   if(opening) document.getElementById('lino-input').focus();
 }
-
 function addUserMessage(text){
   const box = document.getElementById('lino-msgs');
   const item = document.createElement('div');
@@ -177,7 +178,6 @@ function addUserMessage(text){
   box.appendChild(item);
   box.scrollTop = box.scrollHeight;
 }
-
 function addLinoMessage(trustedHtml){
   const box = document.getElementById('lino-msgs');
   const item = document.createElement('div');
@@ -186,12 +186,10 @@ function addLinoMessage(trustedHtml){
   box.appendChild(item);
   box.scrollTop = box.scrollHeight;
 }
-
 function askLino(question){
   addUserMessage(question);
   replyLino(question);
 }
-
 function sendLino(){
   const input = document.getElementById('lino-input');
   const question = input.value.trim();
@@ -200,11 +198,9 @@ function sendLino(){
   input.value = '';
   replyLino(question);
 }
-
 function replyLino(question){
   const q = question.toLocaleLowerCase('ar');
   let answer = '';
-
   if(q.includes('خدمات') || q.includes('عشر') || q.includes('الوحدات')){
     answer = 'خدمات NEW LINO العشر:<br>1. LINO AI - الذكاء الاصطناعي<br>2. LINO SIM - الاتصالات<br>3. LINO PAY - المدفوعات<br>4. LINO CAP - البطاقات<br>5. LINO APP - التواصل<br>6. LINO LEARN - التعليم<br>7. LINO TALK - الإعلام<br>8. LINO SWITCH - التنقل<br>9. LINO TOUCH - التحكم<br>10. LINO PRIME - العضويات والامتيازات.<br><br>بعض الوحدات لها نماذج محلية تجريبية، والبقية قيد التطوير أو التخطيط.';
   } else if(q.includes('طاقم') || q.includes('مساعد') || q.includes('فريق')){
@@ -228,13 +224,13 @@ function replyLino(question){
   } else {
     answer = 'وصل سؤالك. هذه النسخة هي المرحلة الأولى من LINO AI CHAT وتعتمد على ردود محلية للأسئلة الشائعة، لذلك قد لا تفهم كل الأسئلة بعد. جرّب السؤال عن الخدمات أو الطاقم أو التعليم أو الحساب أو LINO PAY.';
   }
-
   addLinoMessage(answer);
 }
-
 document.getElementById('lino-input').addEventListener('keydown', function(event){
   if(event.key === 'Enter') sendLino();
 });
-</script>
+let token=localStorage.getItem('lino_token')||'';
+async function reg(){let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});let d=await r.json();if(d.ok){token=d.token;localStorage.setItem('lino_token',token);document.getElementById('who').innerText='أهلا '+d.user.username;document.getElementById('authMsg').innerText='تم إنشاء حسابك على الخادم ✅'}else document.getElementById('authMsg').innerText=d.msg}
+async function login(){let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});let d=await r.json();if(d.ok){token=d.token;localStorage.setItem('lino_token',token);document.getElementById('who').innerText='أهلا '+d.user.username;document.getElementById('authMsg').innerText='دخلت ✅'}else document.getElementById('authMsg').innerText=d.msg}</script>
 </body>
 </html>
