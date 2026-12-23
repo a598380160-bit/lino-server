@@ -1,14 +1,20 @@
-{
-  "name": "lino-infinity",
-  "version": "1.0.0",
-  "description": "LINO INFINITY - FROM GAZA TO THE WORLD",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "jsonwebtoken": "^9.0.2",
-    "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^11.0.0"
-  }
-}
+const express = require('express');
+const cors = require('cors');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const Database = require('better-sqlite3');
+const path = require('path');
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(express.static(__dirname));
+const db = new Database('lino.db');
+db.exec(`CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, email TEXT, password TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)`);
+const JWT_SECRET = process.env.JWT_SECRET || 'lino-infinity-gaza-2026-secret';
+function auth(req,res,next){ const h=req.headers.authorization; if(!h) return res.status(401).json({ok:false,msg:'سجل دخول أولاً'}); try{req.user=jwt.verify(h.replace('Bearer ',''),JWT_SECRET);next()}catch(e){return res.status(401).json({ok:false,msg:'توكن غير صالح'})} }
+app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'index.html')));
+app.get('/api/health',(req,res)=>res.json({status:'ok',message:'LINO INFINITY - server running'}));
+app.post('/api/register',async(req,res)=>{ try{ const {username,email,password}=req.body; if(!username||!password) return res.status(400).json({ok:false,msg:'اكتب اسم وكلمة سر'}); const hash=await bcrypt.hash(password,10); const info=db.prepare('INSERT INTO users (username,email,password) VALUES (?,?,?)').run(username,email||'',hash); const token=jwt.sign({id:info.lastInsertRowid,username},JWT_SECRET); res.json({ok:true,token,user:{id:info.lastInsertRowid,username}});}catch(e){res.status(400).json({ok:false,msg:'الاسم موجود'})} });
+app.post('/api/login',async(req,res)=>{ const {username,password}=req.body; const u=db.prepare('SELECT * FROM users WHERE username=?').get(username); if(!u) return res.status(400).json({ok:false,msg:'الحساب مش موجود'}); const ok=await bcrypt.compare(password,u.password); if(!ok) return res.status(400).json({ok:false,msg:'كلمة السر غلط'}); const token=jwt.sign({id:u.id,username:u.username},JWT_SECRET); res.json({ok:true,token,user:{id:u.id,username:u.username}}); });
+app.post('/api/chat',(req,res)=>res.json({ok:true,reply:'LINO FAQ - الربط الحقيقي للـ AI في المرحلة الجاية'}));
+const PORT=process.env.PORT||3000; app.listen(PORT,()=>console.log('LINO running on '+PORT));
